@@ -1,7 +1,7 @@
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: linear-gradient(-45deg, #000, #ff0040, #111, #ff8000, #000);
+    background: linear-gradient(-45deg, #000, #0508ba, #0d37f3, #289ae6, #67aadd);
     background-size: 500% 500%;
     animation: gradientShift 15s ease infinite;
     color: #fff;
@@ -17,10 +17,10 @@ body {
     background-color: rgba(0,0,0,0.6);
     padding: 1rem;
     border-radius: 10px;
-    box-shadow: 0 0 15px rgba(255,0,64,0.4);
+    box-shadow: 0 0 15px rgba(28, 111, 149, 0.4);
   }
   button, input {
-    background: linear-gradient(90deg, #ff0040, #ff8000);
+    background: linear-gradient(90deg, #0a11ea, #3294cc);
     border: none;
     color: #fff;
     padding: 0.6rem 1.2rem;
@@ -65,7 +65,7 @@ body {
   #cards {
     display: flex;
     flex-wrap: wrap;
-    gap: 3rem;
+    gap: 1rem;
     justify-content: flex-start; 
   }
   
@@ -76,3 +76,95 @@ body {
   #cards.single-city article {
     flex: 0 1 400px; 
   }
+
+
+  /* Light Mode */
+body.light-mode {
+  background: linear-gradient(-45deg, 
+    #ffffff,   /* pure white */
+    #98c9f9,   /* very light baby blue */
+    #3f9af5,   /* sky blue */
+    #0066cc,   /* strong medium blue */
+    #352ff1    /* back to white */
+  );
+  background-size: 500% 500%;
+  animation: gradientShift 15s ease infinite;
+  color: #111;
+}
+  
+  body.light-mode header,
+  body.light-mode footer {
+    background-color: rgba(255, 255, 255, 0.85);
+    color: #111;
+  }
+  
+  body.light-mode section {
+    background-color: rgba(255, 255, 255, 0.9);
+    box-shadow: 0 0 15px rgba(0,0,0,0.15);
+  }
+  
+  body.light-mode button, 
+  body.light-mode input {
+    background: linear-gradient(90deg, #3399ff, #00ccff);
+    color: #fff;
+  }
+  @keyframes gradientShift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+  /* Ensure header can hold the button */
+header {
+  position: relative;
+}
+body.light-mode section {
+  background-color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 15px rgba(51,153,255,0.5); /* blue glow */
+}
+body.light-mode article {
+  background-color: rgba(255, 255, 255, 0.8);
+  border-radius: 8px;
+  box-shadow: 0 0 15px rgba(51,153,255,0.5);
+}
+/* Clear sky cards: normal look */
+body.light-mode article.weather-clear,
+body.dark-mode article.weather-clear {
+  box-shadow: none !important;
+  background-color: rgba(255, 255, 255, 0.85); /* light mode */
+}
+
+body.dark-mode article.weather-clear {
+  background-color: rgba(0, 0, 0, 0.6); /* dark mode normal */
+}
+/* Style the weather details */
+article dl {
+  display: grid;
+  grid-template-columns: auto auto; /* label + value side by side */
+  gap: 0.3rem 1rem; /* row gap + column gap */
+  margin: 0.5rem 0;
+}
+
+article dt {
+  font-weight: bold;
+}
+
+article dd {
+  margin: 0; /* remove default margin */
+}
+/* Card enter animation */
+article {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeInUp 0.6s ease forwards;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

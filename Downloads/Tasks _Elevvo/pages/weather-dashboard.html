@@ -6,6 +6,7 @@
   <title>Real-Time Weather Dashboard</title>
   <link rel="stylesheet" href="/styles/weather-dashboard.css" />
   <script src="/scripts/weather-dashboard.js" defer></script>
+  <button id="theme-toggle" aria-label="Toggle dark/light mode">🌙</button>
 </head>
 <body>
   <header>
@@ -20,6 +21,13 @@
         <input id="q" type="search" placeholder="e.g., Cairo, London, New York" required />
         <button type="submit">Search City</button>
         <button type="button" id="use-location">Use My Location</button>
+      </form>
+    </section>
+    <section>
+      <h2>API Key</h2>
+      <form id="api-form">
+        <input id="api-key-input" type="text" placeholder="Enter your OpenWeatherMap API key" required />
+        <button type="submit">Save API Key</button>
       </form>
     </section>
 

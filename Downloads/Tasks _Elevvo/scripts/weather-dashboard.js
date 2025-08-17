@@ -1,8 +1,28 @@
-const apiKey = "2372bc04e95d391b7087c599de60afb5";
+// const apiKey = "2372bc04e95d391b7087c599de60afb5";
+let apiKey = localStorage.getItem("weatherApiKey") || "";
+// Handle API key input
+document.getElementById("api-form").addEventListener("submit", e => {
+  e.preventDefault();
+  const key = document.getElementById("api-key-input").value.trim();
+  if (key) {
+    apiKey = key;
+    localStorage.setItem("weatherApiKey", key);
+    showError("API key saved!");
+    document.getElementById("api-key-input").value = "";
+  }
+});
+
+// Autofill saved key if exists
+document.addEventListener("DOMContentLoaded", () => {
+  const savedKey = localStorage.getItem("weatherApiKey");
+  if (savedKey) {
+    apiKey = savedKey;
+  }
+});
 
 const presetCities = [
   "London", "New York", "Tokyo", "Paris", "Sydney",
-  "Moscow", "Cairo", "Rio de Janeiro", "Dubai", "Toronto"
+  "Moscow", "Cairo", "Rio de Janeiro", "Dubai", "Toronto","Giza"
 ];
 
 const cardsContainer = document.getElementById("cards");
@@ -30,6 +50,10 @@ function updateCardsLayout() {
 }
 
 async function fetchWeather(city) {
+  if (!apiKey) {
+    showError("Please enter your API key first.");
+    return;
+  }
   const key = city.toLowerCase();
 
   if (cityCache[key]) {
@@ -67,6 +91,8 @@ function renderWeatherCard(city, data) {
   const forecast = data.list.filter((_, i) => i % 8 === 0).slice(0, 3);
 
   const card = document.createElement("article");
+  const condition = current.weather[0].main.toLowerCase(); // e.g. "clear", "clouds", "rain"
+  card.classList.add(`weather-${condition}`);
   card.setAttribute("data-city", key);
   card.innerHTML = `
     <header>
@@ -97,6 +123,8 @@ function renderWeatherCard(city, data) {
       </div>
     </section>
   `;
+  card.style.animationDelay = `${cardsContainer.children.length * 0.1}s`;
+
 
   cardsContainer.appendChild(card);
 }
@@ -117,17 +145,47 @@ document.getElementById("search").addEventListener("submit", e => {
   }
 })();
 
-if (navigator.geolocation) {
-  navigator.geolocation.getCurrentPosition(async pos => {
-    const { latitude, longitude } = pos.coords;
-    try {
-      const res = await fetch(`https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=metric&appid=${apiKey}`);
-      if (!res.ok) throw new Error("Unable to fetch location weather");
-      const data = await res.json();
-      cardsContainer.innerHTML = "";
-      fetchWeather(data.name);
-    } catch (err) {
-      console.error(err);
-    }
-  });
+// Use My Location button
+document.getElementById("use-location").addEventListener("click", () => {
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      async pos => {
+        const { latitude, longitude } = pos.coords;
+        try {
+          const res = await fetch(
+            `https://api.openweathermap.org/data/2.5/weather?lat=${latitude}&lon=${longitude}&units=metric&appid=${apiKey}`
+          );
+          if (!res.ok) throw new Error("Unable to fetch location weather");
+          const data = await res.json();
+          cardsContainer.innerHTML = "";
+          fetchWeather(data.name);
+        } catch (err) {
+          showError("Failed to fetch location weather.");
+          console.error(err);
+        }
+      },
+      err => {
+        console.error("Geolocation error:", err);
+        showError(`Location error: ${err.message}`);
+      }
+    );
+  } else {
+    showError("Geolocation not supported by your browser.");
+  }
+});
+// Theme Toggle
+const themeToggleBtn = document.getElementById("theme-toggle");
+
+function setTheme(isLight) {
+  document.body.classList.toggle("light-mode", isLight);
+  themeToggleBtn.textContent = isLight ? "☀️" : "🌙";
+  localStorage.setItem("theme", isLight ? "light" : "dark");
 }
+
+// Load saved theme
+setTheme(localStorage.getItem("theme") === "light");
+
+themeToggleBtn.addEventListener("click", () => {
+  const isLight = !document.body.classList.contains("light-mode");
+  setTheme(isLight);
+});
