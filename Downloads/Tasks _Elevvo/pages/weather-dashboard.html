@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real-Time Weather Dashboard</title>
+  <link rel="stylesheet" href="/styles/weather-dashboard.css" />
+  <script src="/scripts/weather-dashboard.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Real-Time Weather Dashboard</h1>
+    <p>Search or view preset cities with current conditions and 3-day forecast.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>Search for a City</h2>
+      <form id="search" role="search">
+        <input id="q" type="search" placeholder="e.g., Cairo, London, New York" required />
+        <button type="submit">Search City</button>
+        <button type="button" id="use-location">Use My Location</button>
+      </form>
+    </section>
+
+    <section>
+      <h2>Weather Information</h2>
+      <div id="loading" class="loading" style="display:none;">Loading weather data...</div>
+      <div id="cards"></div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data source: OpenWeatherMap</p>
+  </footer>
+</body>
+</html>

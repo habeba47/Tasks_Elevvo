@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Contact Form</title>
+        <link href="/styles/contactstyle.css" rel="stylesheet">
+        <link href="/styles/sidbar.css" rel="stylesheet">
+        <link href="/styles/footer.css" rel="stylesheet">
+        <script src="/scripts/contactform.js"></script>
+        <script src="/scripts/sidebar.js"></script>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.5.1/css/all.min.css">
+        
+      </head>
+    
+
+    <body >
+      <button id="toggleSidebarBtn" class="sidebar-toggle">&#9776;</button>
+
+      <!-- Sidebar -->
+      <div class="sidebar" id="sidebar">
+          <div class="sidebar-header">
+              <img src="/img/logo.jpeg" alt="Logo" class="logo">
+          </div>
+          <ul class="sidebar-links">
+              <li><a href="/pages/index.html"><span><i class="fa-solid fa-house-chimney"></i></span> Home</a></li>
+              <li><a href="#"><span><i class="fa-solid fa-address-card"></i></span> About</a></li>
+              <li><a href="/pages/contactform.html"><span><i class="fa-solid fa-square-phone-flip"></i></span> Contact</a></li>
+              <li><a href="#"><span><i class="fa-solid fa-gears"></i></span> Settings</a></li>
+              <li><a href="#"><span><i class="fa-solid fa-arrow-right-from-bracket"></i></span> Logout</a></li>
+          </ul>
+      </div>
+
+
+        <div class="content-wrapper">
+            <main class="contact-main-content">
+                <h3 id="welcometext">Welcome!</h3>
+                <section>
+                    <form  class="input-group" id="contact-form">
+                        <label for="username">Username</label>
+                        <input type="text" autofocus id="username" name="username" placeholder="Username" required>
+                      
+
+                        <label for="email">Email</label>
+                        <input type="email" id="contact-email" name="email" placeholder="Email" required>
+                        
+
+                        <label for="Subject">Subject</label>
+                        <textarea type="Subject" id="textarea" name="Subject" placeholder="Subject" required></textarea> 
+                        
+                        
+                        <label for="message">Message</label>
+                        <textarea type="message" id="textarea" name="message" placeholder="message" required></textarea>
+                        
+
+                        
+                            
+
+                        <button type="submit" class="submit-btn">Submit</button>
+                    </form>
+                </section>
+            </main>
+        </div>
+        <!-- Footer -->
+<footer class="footer">
+    <div class="footer-content">
+      <div class="footer-left">
+        <h2 class="footer-logo">TaskFlow</h2>
+        <p>Stay on track, get things done, and flow through your tasks effortlessly.</p>
+      </div>
+  
+      <div class="footer-links">
+        <h4>Contact</h4>
+        <ul>
+          <li><a href="mailto:support@taskflow.com">support@taskflow.com</a></li>
+          <li><a href="tel:+123456789">+1 (234) 567-89</a></li>
+          <li><a href="#">123 Productivity St, Worktown</a></li>
+        </ul>
+      </div>
+  
+      <div class="footer-social">
+        <h4>Follow Us</h4>
+        <p>Facebook</p>
+        <p>LinkedIn</p>
+        <p>Instagram</p>
+      </div>
+    </div>
+  
+    <div class="footer-bottom">
+      <p>© 2025 TaskFlow. All rights reserved.</p>
+    </div>
+  </footer>
+    </body>
+</html>

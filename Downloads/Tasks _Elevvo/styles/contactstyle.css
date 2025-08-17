@@ -1,0 +1,161 @@
+/* Base styles */
+body,
+html {
+    min-height: 100vh;
+    background-image: url('/img/photo.png');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    overflow-x: hidden;
+    margin: 0;
+    padding: 0;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    font-family: 'Inter', 'Poppins', sans-serif;
+}
+.fa-solid::before,
+.fa-regular::before,
+.fa-brands::before {
+    font-family: "Font Awesome 6 Free" !important;
+    font-weight: 900; /* solid weight */
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: stretch;
+}
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 0; 
+}
+/* Container */
+.contact-main-content {
+    width: 30%;
+    max-width: 600px; 
+    padding: 2rem;
+    margin: 2rem auto; 
+    background-color:#cccccc85;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+    text-align: left;
+    border-radius: 5px;
+}
+
+/* Welcome text */
+#welcometext {
+    width: 100%;
+    text-align: center;
+    font-size: 2rem;
+    color: var(--primary-color);
+    margin-bottom: 2rem;
+}
+
+/* Input Group */
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.input-group input,
+.input-group textarea {
+    border: 1px solid;
+    border-radius: 5px;
+    padding: 0.5rem;
+    background-color: whitesmoke;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.input-group textarea {
+    min-height: 6rem;
+    resize: vertical;
+}
+
+/* Submit Button */
+.input-group button {
+    height: 2.5rem;
+    padding: 0 1.5rem;
+    background: linear-gradient(135deg, #0d0903, #e53209);
+    color: white;
+    border: none;
+    border-radius: 25px;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.input-group button:hover {
+    transform: scale(1.05);
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+}
+
+.input-group button:active {
+    transform: scale(1);
+    box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Flex container (if needed) */
+.flex-container,
+.content-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+@media (max-width: 1024px) {
+    .contact-main-content {
+        width: 60%;
+    }
+}
+
+@media (max-width: 768px) {
+    .contact-main-content {
+        width: 80%;
+        padding: 1.5rem;
+    }
+
+    #welcometext {
+        font-size: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .contact-main-content {
+        width: 90%;
+        padding: 1rem;
+    }
+
+    .input-group input,
+    .input-group textarea {
+        font-size: 0.9rem;
+    }
+
+    .input-group button {
+        font-size: 0.9rem;
+        height: 2.2rem;
+    }
+
+    #welcometext {
+        font-size: 1.2rem;
+    }
+}
+.error-message {
+    color: red;
+    font-size: 0.8rem;
+    margin-top: -0.5rem;
+    margin-bottom: 0.5rem;
+    font-family: 'Inter', sans-serif;
+}
